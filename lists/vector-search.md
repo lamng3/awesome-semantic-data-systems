@@ -4,6 +4,8 @@
 
 Approximate nearest neighbor search, from index design down to the hardware it runs&nbsp;on.
 
+We can split ANN algorithms into three categories: trees, hashes, and graphs. HNSW belongs to graphs, more specifically proximity graphs, where vectors that are close to each other are linked. Quantization methods such as IVF and PQ are often counted as a fourth&nbsp;category.
+
 ## Start Here
 
 Read these first, in this&nbsp;order.

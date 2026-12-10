@@ -175,6 +175,8 @@ def load() -> tuple[list[dict], list[dict], list[str]]:
                 errors.append(f"{where}: same {label} as {seen[key]!r}")
             seen[key] = name
     for pillar in pillars:
+        if not isinstance(pillar.get("intro", ""), str):
+            errors.append(f"taxonomy: intro of {pillar['title']!r} must be a string")
         start = pillar.get("start", [])
         if not isinstance(start, list) or len(set(start)) != len(start):
             errors.append(f"taxonomy: start of {pillar['title']!r} must be a list of distinct BibTeX keys")
@@ -336,6 +338,8 @@ def page_path(pillar: dict) -> Path:
 def render_page(pillar: dict, start: list[dict], sections, more: bool) -> str:
     """A pillar's page: the papers to read first, its short list, then a pointer to the long list."""
     lines = [GENERATED, "", f"# {pillar['title']}", "", no_widow(pillar["description"])]
+    if "intro" in pillar:
+        lines += ["", no_widow(pillar["intro"])]
     if start:
         lines += ["", "## Start Here", "", "Read these first, in this&nbsp;order.", ""]
         lines += [render_entry(e, f"{i}.") for i, e in enumerate(start, 1)]

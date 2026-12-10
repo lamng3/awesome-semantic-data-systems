@@ -22,7 +22,7 @@ Out of scope: general LLM papers, prompt engineering, and applications that make
 
 The pillars and their sections are defined in [`data/taxonomy.toml`](data/taxonomy.toml), and each pillar's entries live in `data/papers/<pillar>.toml`. Each pillar gets its own page in [`lists/`](lists), linked from the README. A pillar is one flat list, newest first, until it is large enough to need&nbsp;sections.
 
-A pillar can also set `start` in the taxonomy: the BibTeX keys of the papers to read first, in order. Its page lists them first, numbered under Start Here, and leaves them out of their&nbsp;sections.
+A pillar can also set two things in the taxonomy: `intro`, a short paragraph shown under its description on its page, and `start`, the BibTeX keys of the papers to read first, in order. Its page lists those first, numbered under Start Here, and leaves them out of their&nbsp;sections.
 
 ### Placement rules
 

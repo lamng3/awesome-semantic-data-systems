@@ -12,8 +12,9 @@
 # page anchors in lists/, so never change one once it has entries.
 # Descriptions are limited to 100 characters so each renders as a single line.
 #
-# A pillar may set start, the BibTeX keys of the papers to read first, in order.
-# Its page lists them first, numbered, and leaves them out of their sections.
+# A pillar may set intro, a short paragraph shown under the description on its page,
+# and start, the BibTeX keys of the papers to read first, in order. Its page lists
+# those first, numbered, and leaves them out of their sections.
 
 [[pillar]]
 id = "query"
@@ -24,6 +25,7 @@ description = "Engines that run models as query operators, and the techniques th
 id = "vector"
 title = "Vector Search"
 description = "Approximate nearest neighbor search, from index design down to the hardware it runs on."
+intro = "We can split ANN algorithms into three categories: trees, hashes, and graphs. HNSW belongs to graphs, more specifically proximity graphs, where vectors that are close to each other are linked. Quantization methods such as IVF and PQ are often counted as a fourth category."
 start = ["indyk1998approximate", "jegou2011product", "malkov2020efficient"]
 
 [[pillar.section]]

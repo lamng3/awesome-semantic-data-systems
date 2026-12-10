@@ -1,13 +1,13 @@
 # /// script
 # requires-python = ">=3.11"
 # ///
-"""Validate data/ and regenerate README.md (marked blocks), LONGLIST.md, and references.bib.
+"""Validate data/ and regenerate README.md (the topic list), lists/, and references.bib.
 
-README.md lists the short list; entries marked `longlist = true` go to LONGLIST.md instead.
-references.bib holds every entry.
+Each pillar gets a page, lists/<pillar title>.md, with its short list; entries marked
+`longlist = true` go to lists/long-list.md instead. references.bib holds every entry.
 
 Usage:
-    uv run scripts/build.py          # rewrite README.md, LONGLIST.md, and references.bib
+    uv run scripts/build.py          # rewrite README.md, lists/, and references.bib
     uv run scripts/build.py --check  # exit 1 if any is stale or the data is invalid
 """
 
@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 TAXONOMY = ROOT / "data" / "taxonomy.toml"
 PAPERS = ROOT / "data" / "papers"  # one <pillar id>.toml per pillar
 README = ROOT / "README.md"
-LONGLIST = ROOT / "LONGLIST.md"
+LISTS = ROOT / "lists"  # one page per pillar, plus the long list; generated only
+LONGLIST = LISTS / "long-list.md"
 BIB = ROOT / "references.bib"
 
 REQUIRED = {"title", "venue", "year", "url", "added"}
@@ -33,7 +34,7 @@ BIBKEY = re.compile(r"^[a-z][a-z0-9]*\d{4}[a-z0-9]+$")
 BIB_SKIP_WORDS = {"a", "an", "the", "is", "on", "of", "towards", "toward"}
 ARXIV_ID = re.compile(r"arxiv\.org/abs/(\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7})$")
 EXTRA_LINKS = [("arxiv", "arXiv"), ("code", "Code"), ("docs", "Docs"), ("project", "Project")]
-# Short enough to stay on one line in GitHub's README column.
+# Short enough to stay on one line in GitHub's page column.
 MAX_DESCRIPTION = 100
 ARXIV_ABS = re.compile(r"^https://arxiv\.org/abs/(\d{4}\.\d{4,5}|[a-z-]+(\.[A-Z]{2})?/\d{7})$")
 PILLAR_ID = re.compile(r"^[a-z]+$")
@@ -42,13 +43,15 @@ SECTION_ID = re.compile(r"^[a-z]+-[a-z0-9-]+$")
 MAX_SECTIONS = 4
 SURNAME_PARTICLES = {"da", "das", "de", "del", "della", "der", "di", "dos", "du", "la", "le", "ten", "ter", "van", "von"}
 NAME_SUFFIXES = {"jr", "jr.", "sr", "sr.", "ii", "iii", "iv"}
-# Headings written by hand in README.md; generated anchors must not collide with them.
-STATIC_HEADINGS = {"Awesome Semantic Data Systems", "Contents", "Long List", "Citing", "Contributing", "License"}
-LONGLIST_HEAD = """<!-- Generated from data/ by scripts/build.py. Do not edit by hand. -->
+GENERATED = "<!-- Generated from data/ by scripts/build.py. Do not edit by hand. -->"
+# Headings the long list writes itself. Pillar and section anchors must not collide with them,
+# and no pillar page may take the long list's file name.
+STATIC_HEADINGS = {"Long List", "Contents"}
+LONGLIST_HEAD = f"""{GENERATED}
 
 # Long List
 
-Papers we track beyond the [main list](README.md), under the same sections, newest&nbsp;first.
+Papers we track beyond the [topic lists](../README.md), under the same sections, newest&nbsp;first.
 
 ## Contents
 """
@@ -297,19 +300,43 @@ def render_contents(grouped) -> str:
     return "\n".join(lines)
 
 
+def render_sections(sections, level: str) -> list[str]:
+    lines = []
+    for section, members in sections:
+        if section:
+            lines += ["", f'{level} <a id="{section["id"]}"></a>{section["title"]}', "", no_widow(section["description"])]
+        lines.append("")
+        lines += [render_entry(e) for e in members]
+    return lines
+
+
 def render_list(grouped) -> str:
+    """The long list: each pillar under its own heading, its sections one level down."""
     blocks = []
     for pillar, sections in grouped:
-        if not sections:
-            continue
-        lines = [f"## {pillar['title']}", "", no_widow(pillar["description"])]
-        for section, members in sections:
-            if section:
-                lines += ["", f'### <a id="{section["id"]}"></a>{section["title"]}', "", no_widow(section["description"])]
-            lines.append("")
-            lines += [render_entry(e) for e in members]
-        blocks.append("\n".join(lines))
+        if sections:
+            lines = [f"## {pillar['title']}", "", no_widow(pillar["description"]), *render_sections(sections, "###")]
+            blocks.append("\n".join(lines))
     return "\n\n".join(blocks)
+
+
+def page_path(pillar: dict) -> Path:
+    return LISTS / f"{slug(pillar['title'])}.md"
+
+
+def render_page(pillar: dict, sections, more: bool) -> str:
+    """A pillar's page: its short list, then a pointer to the rest of it in the long list."""
+    lines = [GENERATED, "", f"# {pillar['title']}", "", no_widow(pillar["description"]), *render_sections(sections, "##")]
+    if more:
+        lead = "More papers on this topic are" if sections else "Papers on this topic are"
+        lines += ["", f"{lead} in the [long&nbsp;list]({LONGLIST.name}#{slug(pillar['title'])})."]
+    return "\n".join(lines) + "\n"
+
+
+def render_topics(pillars: list[dict]) -> str:
+    return "\n".join(
+        f"- [{p['title']}]({page_path(p).relative_to(ROOT)}) - {no_widow(p['description'])}" for p in pillars
+    )
 
 
 def fill(readme: str, name: str, body: str) -> str:
@@ -329,22 +356,34 @@ def main() -> int:
 
     short = group(pillars, [e for e in entries if not e.get("longlist")])
     long = group(pillars, [e for e in entries if e.get("longlist")])
-    readme = fill(README.read_text(), "CONTENTS", render_contents(short))
-    readme = fill(readme, "LIST", render_list(short))
+    in_long = {pillar["id"] for pillar, sections in long if sections}
+    pages = {
+        page_path(pillar): render_page(pillar, sections, pillar["id"] in in_long)
+        for pillar, sections in short
+        if sections or pillar["id"] in in_long
+    }
+    topics = [pillar for pillar, _ in short if page_path(pillar) in pages]
+    readme = fill(README.read_text(), "TOPICS", render_topics(topics))
     longlist = f"{LONGLIST_HEAD}\n{render_contents(long)}\n\n{render_list(long)}\n"
     bib = render_bib(group(pillars, entries))
 
-    outputs = [(README, readme), (LONGLIST, longlist), (BIB, bib)]
+    outputs = {README: readme, **pages, LONGLIST: longlist, BIB: bib}
+    # Pages left behind by a renamed or emptied pillar.
+    leftover = [p for p in sorted(LISTS.glob("*.md")) if p not in outputs and p.read_text().startswith(GENERATED)]
     if check:
-        stale = [p.name for p, text in outputs if not p.exists() or p.read_text() != text]
+        stale = [str(p.relative_to(ROOT)) for p, text in outputs.items() if not p.exists() or p.read_text() != text]
+        stale += [str(p.relative_to(ROOT)) for p in leftover]
         if stale:
             print(f"{', '.join(stale)} out of date. Run `make` and commit the result.", file=sys.stderr)
             return 1
         return 0
-    for path, text in outputs:
+    LISTS.mkdir(exist_ok=True)
+    for path, text in outputs.items():
         path.write_text(text)
-    in_long = sum(1 for e in entries if e.get("longlist"))
-    print(f"README.md: {len(entries) - in_long} entries, LONGLIST.md: {in_long}, references.bib: {len(entries)}")
+    for path in leftover:
+        path.unlink()
+    n_long = sum(1 for e in entries if e.get("longlist"))
+    print(f"lists/: {len(pages)} topic pages with {len(entries) - n_long} entries, long list: {n_long}, references.bib: {len(entries)}")
     return 0
 
 

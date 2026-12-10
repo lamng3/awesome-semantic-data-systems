@@ -1,6 +1,6 @@
-.PHONY: readme check
+.PHONY: build check
 
-readme:
+build:
 	uv run scripts/build.py
 
 check:

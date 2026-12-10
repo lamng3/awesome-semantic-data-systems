@@ -9,7 +9,7 @@
 #   knowledge: storage and querying / matching and versioning / ontologies for agents
 #
 # Pillar and section ids are referenced by data/papers/; section ids also become
-# README anchors, so never change one once it has entries.
+# page anchors in lists/, so never change one once it has entries.
 # Descriptions are limited to 100 characters so each renders as a single line.
 
 [[pillar]]

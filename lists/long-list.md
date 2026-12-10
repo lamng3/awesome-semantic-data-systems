@@ -2,7 +2,7 @@
 
 # Long List
 
-Papers we track beyond the [main list](README.md), under the same sections, newest&nbsp;first.
+Papers we track beyond the [topic lists](../README.md), under the same sections, newest&nbsp;first.
 
 ## Contents
 

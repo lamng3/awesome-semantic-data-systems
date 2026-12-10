@@ -30,7 +30,7 @@ description = "Proximity graphs: construction, routing, disk-resident and stream
 [[pillar.section]]
 id = "vector-quantization"
 title = "Quantization and Partitioning"
-description = "Compressed codes, inverted files, and learned partitions."
+description = "Hashing, compressed codes, inverted files, and learned partitions."
 
 [[pillar.section]]
 id = "vector-hardware"

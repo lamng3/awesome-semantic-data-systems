@@ -70,11 +70,10 @@ venue = "arXiv"
 year = 2021
 url = "https://arxiv.org/abs/2105.09613"
 added = 2026-11-20
-longlist = true
 
 [[entry]]
 title = "Efficient K-Nearest Neighbor Graph Construction for Generic Similarity Measures"
-authors = ["Wei Dong", "Charikar Moses", "Kai Li"]
+authors = ["Wei Dong", "Moses Charikar", "Kai Li"]
 section = "vector-graph"
 venue = "WWW"
 year = 2011
@@ -83,7 +82,7 @@ added = 2026-11-20
 longlist = true
 bibtex = '''
 @inproceedings{dong2011efficient,
-  author        = {Wei Dong and Charikar Moses and Kai Li},
+  author        = {Wei Dong and Moses Charikar and Kai Li},
   title         = {{Efficient K-Nearest Neighbor Graph Construction for Generic Similarity Measures}},
   booktitle     = {Proceedings of the 20th international conference on World wide web},
   pages         = {577--586},
@@ -396,6 +395,7 @@ year = 2025
 url = "https://doi.org/10.1145/3767716"
 arxiv = "https://arxiv.org/abs/2509.07732"
 added = 2026-11-20
+longlist = true
 bibtex = '''
 @article{lu2025proximity,
   author        = {Shangqi Lu and Yufei Tao},
@@ -477,6 +477,26 @@ bibtex = '''
 '''
 
 [[entry]]
+title = "Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality"
+authors = ["Piotr Indyk", "Rajeev Motwani"]
+section = "vector-quantization"
+venue = "STOC"
+year = 1998
+url = "https://doi.org/10.1145/276698.276876"
+added = 2026-12-09
+bibtex = '''
+@inproceedings{indyk1998approximate,
+  author        = {Piotr Indyk and Rajeev Motwani},
+  title         = {{Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality}},
+  booktitle     = {Proceedings of the thirtieth annual ACM symposium on Theory of computing},
+  pages         = {604--613},
+  publisher     = {ACM},
+  year          = {1998},
+  doi           = {10.1145/276698.276876}
+}
+'''
+
+[[entry]]
 title = "Accelerating Large-Scale Inference with Anisotropic Vector Quantization"
 authors = ["Ruiqi Guo", "Philip Sun", "Erik Lindgren", "Quan Geng", "David Simcha", "Felix Chern", "Sanjiv Kumar"]
 section = "vector-quantization"
@@ -508,6 +528,7 @@ year = 2023
 url = "https://papers.nips.cc/paper_files/paper/2023/hash/0973524e02a712af33325d0688ae6f49-Abstract-Conference.html"
 arxiv = "https://arxiv.org/abs/2404.00774"
 added = 2026-11-20
+longlist = true
 bibtex = '''
 @inproceedings{sun2023soar,
   author        = {Philip Sun and David Simcha and Dave Dopson and Ruiqi Guo and Sanjiv Kumar},
@@ -530,6 +551,7 @@ year = 2024
 url = "https://doi.org/10.1145/3654970"
 arxiv = "https://arxiv.org/abs/2405.12497"
 added = 2026-11-20
+longlist = true
 bibtex = '''
 @article{gao2024rabitq,
   author        = {Jianyang Gao and Cheng Long},
@@ -732,6 +754,7 @@ year = 2021
 url = "https://doi.org/10.1109/tbdata.2019.2921572"
 arxiv = "https://arxiv.org/abs/1702.08734"
 added = 2026-11-20
+longlist = true
 bibtex = '''
 @article{johnson2021billion,
   author        = {Jeff Johnson and Matthijs Douze and Herve Jegou},
@@ -819,6 +842,7 @@ year = 2024
 url = "https://doi.org/10.1109/icde60146.2024.00323"
 arxiv = "https://arxiv.org/abs/2308.15136"
 added = 2026-11-20
+longlist = true
 bibtex = '''
 @inproceedings{ootomo2024cagra,
   author        = {Hiroyuki Ootomo and Akira Naruse and Corey Nolet and Ray Wang and Tamas Feher and Yong Wang},
@@ -863,6 +887,7 @@ year = 2026
 url = "https://doi.org/10.14778/3836663.3836701"
 arxiv = "https://arxiv.org/abs/2602.23999"
 added = 2026-11-20
+longlist = true
 bibtex = '''
 @article{shi2026gpu,
   author        = {Jifan Shi and Jianyang Gao and James Xia and Tamás Béla Fehér and Cheng Long},
@@ -885,6 +910,7 @@ year = 2026
 url = "https://doi.org/10.1145/3805712.3809755"
 arxiv = "https://arxiv.org/abs/2511.14881"
 added = 2026-11-20
+longlist = true
 bibtex = '''
 @inproceedings{xue2026silvertorch,
   author        = {Bi Xue and Hong Wu and Lei Chen and Chao Yang and Yiming Ma and Fei Ding and Zhen Wang and Liang Wang and Xiaoheng Mao and Ke Huang and Xialu Li and Peng Xia and Rui Jian and Yanli Zhao and Yanzun Huang and Yijie Deng and Harry Tran and Ryan Chang and Min Yu and Eric Dong and Jiazhou Wang and Qianqian Zhang and Keke Zhai and Hongzhang Yin and Pawel Garbacki and Zheng Fang and Yiyi Pan and Min Ni and Yang Liu},
@@ -1058,6 +1084,7 @@ venue = "VLDB"
 year = 2015
 url = "https://doi.org/10.14778/2856318.2856324"
 added = 2026-11-20
+longlist = true
 bibtex = '''
 @article{andre2015cache,
   author        = {Fabien André and Anne-Marie Kermarrec and Nicolas Le Scouarnec},
@@ -1171,6 +1198,7 @@ venue = "MICRO"
 year = 2012
 url = "https://doi.org/10.1109/micro.2012.19"
 added = 2026-11-20
+longlist = true
 bibtex = '''
 @inproceedings{wu2012kernel,
   author        = {Haicheng Wu and Gregory Diamos and Srihari Cadambi and Sudhakar Yalamanchili},
@@ -1212,6 +1240,7 @@ venue = "SIGMOD"
 year = 2021
 url = "https://doi.org/10.1145/3448016.3457550"
 added = 2026-11-20
+longlist = true
 bibtex = '''
 @inproceedings{wang2021milvus,
   author        = {Jianguo Wang and Xiaomeng Yi and Rentong Guo and Hai Jin and Peng Xu and Shengjun Li and Xiangyu Wang and Xiangzhou Guo and Chengming Li and Xiaohai Xu and Kun Yu and Yuxing Yuan and Yinghao Zou and Jiquan Long and Yudong Cai and Zhenxiang Li and Zhifeng Zhang and Yihua Mo and Jun Gu and Ruiyi Jiang and Yi Wei and Charles Xie},
@@ -1250,13 +1279,12 @@ bibtex = '''
 [[entry]]
 title = "The Faiss Library"
 authors = ["Matthijs Douze", "Alexandr Guzhva", "Chengqi Deng", "Jeff Johnson", "Gergely Szilvasy", "Pierre-Emmanuel Mazaré", "Maria Lomeli", "Lucas Hosseini", "Hervé Jégou"]
-section = "vector-systems"
+section = "vector-quantization"
 venue = "IEEE TBD"
 year = 2026
 url = "https://doi.org/10.1109/tbdata.2025.3618474"
 arxiv = "https://arxiv.org/abs/2401.08281"
 added = 2026-11-20
-longlist = true
 bibtex = '''
 @article{douze2026faiss,
   author        = {Matthijs Douze and Alexandr Guzhva and Chengqi Deng and Jeff Johnson and Gergely Szilvasy and Pierre-Emmanuel Mazaré and Maria Lomeli and Lucas Hosseini and Hervé Jégou},
@@ -1279,6 +1307,7 @@ year = 2024
 url = "https://doi.org/10.1145/3654923"
 arxiv = "https://arxiv.org/abs/2403.04871"
 added = 2026-11-20
+longlist = true
 bibtex = '''
 @article{patel2024acorn,
   author        = {Liana Patel and Peter Kraft and Carlos Guestrin and Matei Zaharia},
@@ -1442,6 +1471,7 @@ venue = "WWW"
 year = 2023
 url = "https://doi.org/10.1145/3543507.3583552"
 added = 2026-11-20
+longlist = true
 bibtex = '''
 @inproceedings{gollapudi2023filtered,
   author        = {Siddharth Gollapudi and Neel Karia and Varun Sivashankar and Ravishankar Krishnaswamy and Nikit Begwani and Swapnil Raz and Yiyong Lin and Yin Zhang and Neelam Mahapatro and Premkumar Srinivasan and Amit Singh and Harsha Vardhan Simhadri},

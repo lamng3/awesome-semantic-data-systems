@@ -22,8 +22,6 @@
 - [Vector Search](#vector-search)
   - [Graph-Based Indexes](#vector-graph)
   - [Quantization and Partitioning](#vector-quantization)
-  - [Hardware-Aware Search](#vector-hardware)
-  - [Vector Databases and Filtered Search](#vector-systems)
 - [Knowledge Graphs and Ontologies](#knowledge-graphs-and-ontologies)
 - [Agent Memory](#agent-memory)
   - [Memory Systems](#memory-systems)
@@ -51,39 +49,20 @@ Approximate nearest neighbor search, from index design down to the hardware it r
 Proximity graphs: construction, routing, disk-resident and streaming indexes, and&nbsp;theory.
 
 - **KDD&nbsp;2026** · [PiPNN: Ultra-Scalable Graph-Based Nearest Neighbor Indexing](https://doi.org/10.1145/3770855.3817891)&nbsp;·&nbsp;Rubel&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2602.21247)
-- **PODS&nbsp;2025** · [Proximity Graphs for Similarity Search: Fast Construction, Lower Bounds, and Euclidean Separation](https://doi.org/10.1145/3767716)&nbsp;·&nbsp;Lu&nbsp;and&nbsp;Tao&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2509.07732)
 - **NeurIPS&nbsp;2023** · [Worst-case Performance of Popular Approximate Nearest Neighbor Search Implementations: Guarantees and Limitations](https://papers.nips.cc/paper_files/paper/2023/hash/d0ac28b79816b51124fcc804b2496a36-Abstract-Conference.html)&nbsp;·&nbsp;Indyk&nbsp;and&nbsp;Xu&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2310.19126)
+- **arXiv&nbsp;2021** · [FreshDiskANN: A Fast and Accurate Graph-Based ANN Index for Streaming Similarity Search](https://arxiv.org/abs/2105.09613)&nbsp;·&nbsp;Singh&nbsp;et&nbsp;al.
 - **TPAMI&nbsp;2020** · [Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs](https://doi.org/10.1109/tpami.2018.2889473)&nbsp;·&nbsp;Malkov&nbsp;and&nbsp;Yashunin&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/1603.09320)
 - **NeurIPS&nbsp;2019** · [DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node](https://papers.nips.cc/paper_files/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html)&nbsp;·&nbsp;Subramanya&nbsp;et&nbsp;al.
 - **VLDB&nbsp;2019** · [Fast Approximate Nearest Neighbor Search With The Navigating Spreading-out Graph](https://doi.org/10.14778/3303753.3303754)&nbsp;·&nbsp;Fu&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/1707.00143)
 
 ### <a id="vector-quantization"></a>Quantization and Partitioning
 
-Compressed codes, inverted files, and learned&nbsp;partitions.
+Hashing, compressed codes, inverted files, and learned&nbsp;partitions.
 
-- **SIGMOD&nbsp;2024** · [RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search](https://doi.org/10.1145/3654970)&nbsp;·&nbsp;Gao&nbsp;and&nbsp;Long&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2405.12497)
-- **NeurIPS&nbsp;2023** · [SOAR: Improved Indexing for Approximate Nearest Neighbor Search](https://papers.nips.cc/paper_files/paper/2023/hash/0973524e02a712af33325d0688ae6f49-Abstract-Conference.html)&nbsp;·&nbsp;Sun&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2404.00774)
+- **IEEE&nbsp;TBD&nbsp;2026** · [The Faiss Library](https://doi.org/10.1109/tbdata.2025.3618474)&nbsp;·&nbsp;Douze&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2401.08281)
 - **ICML&nbsp;2020** · [Accelerating Large-Scale Inference with Anisotropic Vector Quantization](https://proceedings.mlr.press/v119/guo20h.html)&nbsp;·&nbsp;Guo&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/1908.10396)
 - **TPAMI&nbsp;2011** · [Product Quantization for Nearest Neighbor Search](https://doi.org/10.1109/tpami.2010.57)&nbsp;·&nbsp;Jégou&nbsp;et&nbsp;al.
-
-### <a id="vector-hardware"></a>Hardware-Aware Search
-
-GPUs, CPU caches and SIMD, and kernel&nbsp;fusion.
-
-- **VLDB&nbsp;2026** · [GPU-Native Approximate Nearest Neighbor Search with IVF-RaBitQ: Fast Index Build and Search](https://doi.org/10.14778/3836663.3836701)&nbsp;·&nbsp;Shi&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2602.23999)
-- **SIGIR&nbsp;2026** · [SilverTorch: A Unified Model-based System to Democratize Large-Scale Recommendation on GPUs](https://doi.org/10.1145/3805712.3809755)&nbsp;·&nbsp;Xue&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2511.14881)
-- **ICDE&nbsp;2024** · [CAGRA: Highly Parallel Graph Construction and Approximate Nearest Neighbor Search for GPUs](https://doi.org/10.1109/icde60146.2024.00323)&nbsp;·&nbsp;Ootomo&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2308.15136)
-- **IEEE&nbsp;TBD&nbsp;2021** · [Billion-Scale Similarity Search with GPUs](https://doi.org/10.1109/tbdata.2019.2921572)&nbsp;·&nbsp;Johnson&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/1702.08734)
-- **VLDB&nbsp;2015** · [Cache Locality is not Enough: High-Performance Nearest Neighbor Search with Product Quantization Fast Scan](https://doi.org/10.14778/2856318.2856324)&nbsp;·&nbsp;André&nbsp;et&nbsp;al.
-- **MICRO&nbsp;2012** · [Kernel Weaver: Automatically Fusing Database Primitives for Efficient GPU Computation](https://doi.org/10.1109/micro.2012.19)&nbsp;·&nbsp;Wu&nbsp;et&nbsp;al.
-
-### <a id="vector-systems"></a>Vector Databases and Filtered Search
-
-Vector data management systems, queries with structured predicates, and&nbsp;benchmarks.
-
-- **SIGMOD&nbsp;2024** · [ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data](https://doi.org/10.1145/3654923)&nbsp;·&nbsp;Patel&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2403.04871)
-- **WWW&nbsp;2023** · [Filtered-DiskANN: Graph Algorithms for Approximate Nearest Neighbor Search with Filters](https://doi.org/10.1145/3543507.3583552)&nbsp;·&nbsp;Gollapudi&nbsp;et&nbsp;al.
-- **SIGMOD&nbsp;2021** · [Milvus: A Purpose-Built Vector Data Management System](https://doi.org/10.1145/3448016.3457550)&nbsp;·&nbsp;Wang&nbsp;et&nbsp;al.
+- **STOC&nbsp;1998** · [Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality](https://doi.org/10.1145/276698.276876)&nbsp;·&nbsp;Indyk&nbsp;and&nbsp;Motwani
 
 ## Knowledge Graphs and Ontologies
 

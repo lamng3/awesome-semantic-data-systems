@@ -174,6 +174,15 @@ def load() -> tuple[list[dict], list[dict], list[str]]:
             if key in seen:
                 errors.append(f"{where}: same {label} as {seen[key]!r}")
             seen[key] = name
+    for pillar in pillars:
+        start = pillar.get("start", [])
+        if not isinstance(start, list) or len(set(start)) != len(start):
+            errors.append(f"taxonomy: start of {pillar['title']!r} must be a list of distinct BibTeX keys")
+            continue
+        for key in start:
+            e = next((x for x in entries if bibkey(x) == key), None)
+            if not e or e["pillar"] != pillar["id"] or e.get("longlist"):
+                errors.append(f"taxonomy: start of {pillar['title']!r} names {key!r}, which is not a short-list entry of this pillar")
     return pillars, entries, errors
 
 
@@ -255,7 +264,7 @@ def render_bib(grouped) -> str:
     return "\n\n".join(blocks) + "\n"
 
 
-def render_entry(e: dict) -> str:
+def render_entry(e: dict, bullet: str = "-") -> str:
     """One line: venue and year, the linked title, the authors, then any extra links.
 
     The parts after the title are joined with non-breaking spaces, so a wrapped line
@@ -263,7 +272,7 @@ def render_entry(e: dict) -> str:
     """
     venue = f"**{nbsp(md_escape(e['venue']))}&nbsp;{e['year']}**"
     links = "".join(f"&nbsp;·&nbsp;[{label}]({md_url(e[key])})" for key, label in EXTRA_LINKS if key in e)
-    return f"- {venue} · [{md_escape(e['title'])}]({md_url(e['url'])})&nbsp;·&nbsp;{nbsp(md_escape(cite(e)))}{links}"
+    return f"{bullet} {venue} · [{md_escape(e['title'])}]({md_url(e['url'])})&nbsp;·&nbsp;{nbsp(md_escape(cite(e)))}{links}"
 
 
 def newest_first(entries: list[dict]) -> list[dict]:
@@ -324,9 +333,13 @@ def page_path(pillar: dict) -> Path:
     return LISTS / f"{slug(pillar['title'])}.md"
 
 
-def render_page(pillar: dict, sections, more: bool) -> str:
-    """A pillar's page: its short list, then a pointer to the rest of it in the long list."""
-    lines = [GENERATED, "", f"# {pillar['title']}", "", no_widow(pillar["description"]), *render_sections(sections, "##")]
+def render_page(pillar: dict, start: list[dict], sections, more: bool) -> str:
+    """A pillar's page: the papers to read first, its short list, then a pointer to the long list."""
+    lines = [GENERATED, "", f"# {pillar['title']}", "", no_widow(pillar["description"])]
+    if start:
+        lines += ["", "## Start Here", "", "Read these first, in this&nbsp;order.", ""]
+        lines += [render_entry(e, f"{i}.") for i, e in enumerate(start, 1)]
+    lines += render_sections(sections, "##")
     if more:
         lead = "More papers on this topic are" if sections else "Papers on this topic are"
         lines += ["", f"{lead} in the [long&nbsp;list]({LONGLIST.name}#{slug(pillar['title'])})."]
@@ -354,13 +367,16 @@ def main() -> int:
         print("\n".join(errors), file=sys.stderr)
         return 1
 
-    short = group(pillars, [e for e in entries if not e.get("longlist")])
+    by_key = {bibkey(e): e for e in entries}
+    start = {pillar["id"]: [by_key[key] for key in pillar.get("start", [])] for pillar in pillars}
+    first = {bibkey(e) for chosen in start.values() for e in chosen}
+    short = group(pillars, [e for e in entries if not e.get("longlist") and bibkey(e) not in first])
     long = group(pillars, [e for e in entries if e.get("longlist")])
     in_long = {pillar["id"] for pillar, sections in long if sections}
     pages = {
-        page_path(pillar): render_page(pillar, sections, pillar["id"] in in_long)
+        page_path(pillar): render_page(pillar, start[pillar["id"]], sections, pillar["id"] in in_long)
         for pillar, sections in short
-        if sections or pillar["id"] in in_long
+        if start[pillar["id"]] or sections or pillar["id"] in in_long
     }
     topics = [pillar for pillar, _ in short if page_path(pillar) in pages]
     readme = fill(README.read_text(), "TOPICS", render_topics(topics))

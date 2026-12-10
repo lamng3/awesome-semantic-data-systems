@@ -842,7 +842,6 @@ year = 2024
 url = "https://doi.org/10.1109/icde60146.2024.00323"
 arxiv = "https://arxiv.org/abs/2308.15136"
 added = 2026-11-20
-longlist = true
 bibtex = '''
 @inproceedings{ootomo2024cagra,
   author        = {Hiroyuki Ootomo and Akira Naruse and Corey Nolet and Ray Wang and Tamas Feher and Yong Wang},
@@ -852,6 +851,91 @@ bibtex = '''
   publisher     = {IEEE},
   year          = {2024},
   doi           = {10.1109/icde60146.2024.00323}
+}
+'''
+
+[[entry]]
+title = "VecFlow: A High-Performance Vector Data Management System for Filtered-Search on GPUs"
+authors = ["Jingyi Xi", "Chenghao Mo", "Ben Karsin", "Artem Chirkin", "Mingqin Li", "Minjia Zhang"]
+section = "vector-hardware"
+venue = "SIGMOD"
+year = 2025
+url = "https://doi.org/10.1145/3749189"
+arxiv = "https://arxiv.org/abs/2506.00812"
+added = 2026-12-09
+bibtex = '''
+@article{xi2025vecflow,
+  author        = {Jingyi Xi and Chenghao Mo and Ben Karsin and Artem Chirkin and Mingqin Li and Minjia Zhang},
+  title         = {{VecFlow: A High-Performance Vector Data Management System for Filtered-Search on GPUs}},
+  journal       = {Proceedings of the ACM on Management of Data},
+  volume        = {3},
+  number        = {4},
+  pages         = {1--27},
+  year          = {2025},
+  doi           = {10.1145/3749189}
+}
+'''
+
+[[entry]]
+title = "cuSLINK: Single-Linkage Agglomerative Clustering on the GPU"
+authors = ["Corey J. Nolet", "Divye Gala", "Alex Fender", "Mahesh Doijade", "Joe Eaton", "Edward Raff", "John Zedlewski", "Brad Rees", "Tim Oates"]
+section = "vector-hardware"
+venue = "ECML PKDD"
+year = 2023
+url = "https://doi.org/10.1007/978-3-031-43412-9_42"
+arxiv = "https://arxiv.org/abs/2306.16354"
+added = 2026-12-09
+bibtex = '''
+@inproceedings{nolet2023cuslink,
+  author        = {Corey J. Nolet and Divye Gala and Alex Fender and Mahesh Doijade and Joe Eaton and Edward Raff and John Zedlewski and Brad Rees and Tim Oates},
+  title         = {{cuSLINK: Single-Linkage Agglomerative Clustering on the GPU}},
+  booktitle     = {Machine Learning and Knowledge Discovery in Databases: Research Track},
+  series        = {Lecture Notes in Computer Science},
+  pages         = {711--726},
+  publisher     = {Springer},
+  year          = {2023},
+  doi           = {10.1007/978-3-031-43412-9_42}
+}
+'''
+
+[[entry]]
+title = "GPU Semiring Primitives for Sparse Neighborhood Methods"
+authors = ["Corey J. Nolet", "Divye Gala", "Edward Raff", "Joe Eaton", "Brad Rees", "John Zedlewski", "Tim Oates"]
+section = "vector-hardware"
+venue = "MLSys"
+year = 2022
+url = "https://proceedings.mlsys.org/paper_files/paper/2022/hash/acd593d2db87a799a8d3da5a860c028e-Abstract.html"
+arxiv = "https://arxiv.org/abs/2104.06357"
+added = 2026-12-09
+bibtex = '''
+@inproceedings{nolet2022gpu,
+  author        = {Corey J. Nolet and Divye Gala and Edward Raff and Joe Eaton and Brad Rees and John Zedlewski and Tim Oates},
+  title         = {{GPU Semiring Primitives for Sparse Neighborhood Methods}},
+  booktitle     = {Proceedings of Machine Learning and Systems},
+  volume        = {4},
+  pages         = {95--109},
+  year          = {2022},
+  url           = {https://proceedings.mlsys.org/paper_files/paper/2022/hash/acd593d2db87a799a8d3da5a860c028e-Abstract.html}
+}
+'''
+
+[[entry]]
+title = "Fast k-NN Graph Construction by GPU based NN-Descent"
+authors = ["Hui Wang", "Wan-Lei Zhao", "Xiangxiang Zeng", "Jianye Yang"]
+section = "vector-hardware"
+venue = "CIKM"
+year = 2021
+url = "https://doi.org/10.1145/3459637.3482344"
+added = 2026-12-09
+bibtex = '''
+@inproceedings{wang2021fast,
+  author        = {Hui Wang and Wan-Lei Zhao and Xiangxiang Zeng and Jianye Yang},
+  title         = {{Fast k-NN Graph Construction by GPU based NN-Descent}},
+  booktitle     = {Proceedings of the 30th ACM International Conference on Information \& Knowledge Management},
+  pages         = {1929--1938},
+  publisher     = {ACM},
+  year          = {2021},
+  doi           = {10.1145/3459637.3482344}
 }
 '''
 
@@ -887,7 +971,6 @@ year = 2026
 url = "https://doi.org/10.14778/3836663.3836701"
 arxiv = "https://arxiv.org/abs/2602.23999"
 added = 2026-11-20
-longlist = true
 bibtex = '''
 @article{shi2026gpu,
   author        = {Jifan Shi and Jianyang Gao and James Xia and Tamás Béla Fehér and Cheng Long},
@@ -1219,7 +1302,6 @@ venue = "SC"
 year = 2023
 url = "https://doi.org/10.1145/3581784.3607062"
 added = 2026-11-20
-longlist = true
 bibtex = '''
 @inproceedings{zhang2023parallel,
   author        = {Jingrong Zhang and Akira Naruse and Xipeng Li and Yong Wang},

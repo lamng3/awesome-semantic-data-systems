@@ -64,7 +64,6 @@ Hashing, compressed codes, inverted files, and learned&nbsp;partitions.
 GPUs, CPU caches and SIMD, and kernel&nbsp;fusion.
 
 - **ICDE&nbsp;2026** · [GLIDE: GPU-Accelerated ANN Graph Index Construction via Data Locality](https://doi.org/10.1109/icde65706.2026.00250)&nbsp;·&nbsp;Ruan&nbsp;et&nbsp;al.
-- **VLDB&nbsp;2026** · [GPU-Native Approximate Nearest Neighbor Search with IVF-RaBitQ: Fast Index Build and Search](https://doi.org/10.14778/3836663.3836701)&nbsp;·&nbsp;Shi&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2602.23999)
 - **KDD&nbsp;2026** · [Hitcher: Efficient GPU-based Vector Search via Cluster-Centric Kernel and Hitch-Ride Ordering](https://doi.org/10.1145/3770854.3780212)&nbsp;·&nbsp;Zhou&nbsp;et&nbsp;al.
 - **SIGIR&nbsp;2026** · [SilverTorch: A Unified Model-based System to Democratize Large-Scale Recommendation on GPUs](https://doi.org/10.1145/3805712.3809755)&nbsp;·&nbsp;Xue&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2511.14881)
 - **SIGMOD&nbsp;2025** · [Accelerating Graph Indexing for ANNS on Modern CPUs](https://doi.org/10.1145/3725260)&nbsp;·&nbsp;Wang&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2502.18113)
@@ -72,11 +71,9 @@ GPUs, CPU caches and SIMD, and kernel&nbsp;fusion.
 - **SIGMOD&nbsp;2025** · [Scalable Graph Indexing using GPUs for Approximate Nearest Neighbor Search](https://doi.org/10.1145/3769825)&nbsp;·&nbsp;Li&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2508.08744)
 - **FAST&nbsp;2025** · [Towards High-throughput and Low-latency Billion-scale Vector Search via CPU/GPU Collaborative Filtering and Re-ranking](https://www.usenix.org/conference/fast25/presentation/tian-bing)&nbsp;·&nbsp;Tian&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2409.16576)
 - **VLDB&nbsp;2025** · [VSAG: An Optimized Search Framework for Graph-based Approximate Nearest Neighbor Search](https://doi.org/10.14778/3750601.3750624)&nbsp;·&nbsp;Zhong&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2503.17911)
-- **ICDE&nbsp;2024** · [CAGRA: Highly Parallel Graph Construction and Approximate Nearest Neighbor Search for GPUs](https://doi.org/10.1109/icde60146.2024.00323)&nbsp;·&nbsp;Ootomo&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2308.15136)
 - **ASPLOS&nbsp;2024** · [Juno: Optimizing High-Dimensional Approximate Nearest Neighbour Search with Sparsity-Aware Algorithm and Ray-Tracing Core Mapping](https://doi.org/10.1145/3620665.3640360)&nbsp;·&nbsp;Liu&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2312.01712)
 - **IEEE&nbsp;TBD&nbsp;2023** · [GGNN: Graph-Based GPU Nearest Neighbor Search](https://doi.org/10.1109/tbdata.2022.3161156)&nbsp;·&nbsp;Groh&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/1912.01059)
 - **PPoPP&nbsp;2023** · [iQAN: Fast and Accurate Vector Search with Efficient Intra-Query Parallelism on Multi-Core Architectures](https://doi.org/10.1145/3572848.3577527)&nbsp;·&nbsp;Peng&nbsp;et&nbsp;al.
-- **SC&nbsp;2023** · [Parallel Top-K Algorithms on GPU: A Comprehensive Study and New Methods](https://doi.org/10.1145/3581784.3607062)&nbsp;·&nbsp;Zhang&nbsp;et&nbsp;al.
 - **NeurIPS&nbsp;2022** · [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://papers.nips.cc/paper_files/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract-Conference.html)&nbsp;·&nbsp;Dao&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2205.14135)
 - **ICDE&nbsp;2022** · [GPU-accelerated Proximity Graph Approximate Nearest Neighbor Search and Construction](https://doi.org/10.1109/icde53745.2022.00046)&nbsp;·&nbsp;Yu&nbsp;et&nbsp;al.
 - **NeurIPS&nbsp;2022** · [Graph Reordering for Cache-Efficient Near Neighbor Search](https://papers.nips.cc/paper_files/paper/2022/hash/fb44a668c2d4bc984e9d6ca261262cbb-Abstract-Conference.html)&nbsp;·&nbsp;Coleman&nbsp;et&nbsp;al.&nbsp;·&nbsp;[arXiv](https://arxiv.org/abs/2104.03221)
